@@ -39,3 +39,16 @@ Functions:
 1. You'll be given a problem about multitape TMs and must solve it correctly.
 2. Encode your answer in the program to show that it's correct.
 3. Explain the program in layman's terms.
+
+## Development
+
+Requires [uv](https://docs.astral.sh/uv/).
+
+```sh
+uv sync                 # install dev tools
+uv run python main.py   # run
+uv run ruff check .     # lint
+uv run ruff format .    # format
+uv run ty check         # type check
+uv run pytest           # test
+```
