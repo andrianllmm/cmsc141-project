@@ -1,0 +1,6 @@
+[project]
+name = "cmsc141-project"
+version = "0.1.0"
+description = "CMSC 141 Final Project: Multitape Turing Machine"
+requires-python = ">=3.11"
+dependencies = []
