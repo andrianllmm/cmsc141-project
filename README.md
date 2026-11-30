@@ -18,8 +18,8 @@ Variables:
 
 Functions:
 - `State(String)`: constructor that sets the name.
-- `[State] delta(symbols)`: returns the next state(s) for the symbols read. It returns a list so it has the same interface as the NFA version.
-- `void setNext({symbols: [State, ...]})`: sets the transitions for the given symbols.
+- `[(State, [(write, move), ...])] delta(symbols)`: returns the transitions for the symbols read. It returns a list so it has the same interface as the NFA version.
+- `void setNext({symbols: [(State, [(write, move), ...])]})`: sets the transitions for the given symbols.
 
 ### Class `MultiTapeTM`
 
@@ -29,6 +29,7 @@ Variables:
 - `f`: the names of the final states.
 - `tapes`: k tapes. Tape 1 holds the input and the other tapes start blank. Use a **blank symbol** instead of end markers. About 2 blanks on each end is enough to make a tape look infinite.
 - `tapeHead`: the head position on each tape.
+- `state`: the current state. The original spec (IX) says `tapeHead` "is the current state (or index of state)", so both are kept.
 
 Functions:
 - `MultiTapeTM([State], [String], [char])`: constructor taking the states, the final state names and the input symbols. Use `deepcopy` on the inputs. Optional: check that every transition uses valid symbols, and print an error if one doesn't.
