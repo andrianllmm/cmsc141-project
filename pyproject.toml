@@ -1,0 +1,19 @@
+[project]
+name = "cmsc141-project"
+version = "0.1.0"
+description = "CMSC 141 Final Project: Multitape Turing Machine"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = ["ruff", "ty", "pytest"]
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
