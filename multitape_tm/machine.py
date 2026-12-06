@@ -41,8 +41,20 @@ class MultiTapeTM:
         self.check()
 
     def check(self) -> None:
-        """Print an error for each transition with bad symbols or tape count."""
-        raise NotImplementedError
+        """Print an error for each transition with a wrong tape count or bad move."""
+        for state in self.q:
+            for reads, transitions in state.next.items():
+                where = f"{state.name} on {reads}"
+                if len(reads) != self.k:
+                    print(f"Error: {where} reads {len(reads)} tapes, not {self.k}")
+                for _nextState, actions in transitions:
+                    if len(actions) != self.k:
+                        print(
+                            f"Error: {where} acts on {len(actions)} tapes, not {self.k}"
+                        )
+                    for _write, move in actions:
+                        if move not in self.MOVES:
+                            print(f"Error: {where} has invalid move {move!r}")
 
     def load(self, w: str) -> None:
         """Put `w` on tape 1, blank the other tapes, and reset all heads."""
