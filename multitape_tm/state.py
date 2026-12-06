@@ -25,11 +25,12 @@ class State:
 
     def delta(self, symbols: Sequence[str]) -> list[Transition]:
         """Return the transitions for the symbols read on all tapes."""
-        raise NotImplementedError
+        # tuple() so a list like ["0", "B"] matches the tuple key
+        return self.next.get(tuple(symbols), [])
 
     def setNext(self, transitions: dict[Reads, list[Transition]]) -> None:
         """Set transitions: {(read1, read2, ...): [(State, [(write, move), ...])]}."""
-        raise NotImplementedError
+        self.next.update(transitions)
 
     def __repr__(self) -> str:
         return f"State({self.name!r})"
