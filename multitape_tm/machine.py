@@ -58,8 +58,9 @@ class MultiTapeTM:
 
     def load(self, w: str) -> None:
         """Put `w` on tape 1, blank the other tapes, and reset all heads."""
-        input_tape = [self.blank, self.blank] + list(w) + [self.blank, self.blank] # [B, B, w, B, B]
-
+        input_tape = (
+            [self.blank, self.blank] + list(w) + [self.blank, self.blank]
+        )  # [B, B, w, B, B]
 
         """ Visualization:
         Tape 1:
@@ -68,7 +69,7 @@ class MultiTapeTM:
         Tape 2:
             ["B", "B", "B", "B", "B", "B"]
         """
-        for i in range(self.k -1):
+        for _i in range(self.k - 1):
             blank_tape = [self.blank] * len(input_tape)
             self.tapes.append(blank_tape)
 
