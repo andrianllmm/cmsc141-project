@@ -99,7 +99,7 @@ class MultiTapeTM:
 
     def show(self, state: State) -> None:
         """Print the current state and every tape with its head marked."""
-        print(f"State: {self.name}")
+        print(f"State: {state.name}")
 
         for i, tape in enumerate(self.tapes):
             cells = tape.copy()  # preserve the old tape
