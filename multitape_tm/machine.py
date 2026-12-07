@@ -80,7 +80,22 @@ class MultiTapeTM:
 
     def move(self, i: int, direction: Move) -> None:
         """Move head `i`, growing tape `i` with a blank if it walks off an end."""
-        raise NotImplementedError
+        tape = self.tapes[i]
+        self.tapeHead[i] += self.MOVES[direction]
+
+        """ Left movement at head index 0
+        Before:
+            Tape: ["B", "B", "0", "B"]
+        After: 
+            Tape: ["B", "B", "B", "0", "B"]
+        """
+        # Left movement
+        if self.tapeHead[i] < 0:
+            tape.insert(0, self.blank)
+            self.tapeHead[i] = 0
+        # Right movement
+        elif self.tapeHead[i] >= len(tape):
+            tape.append(self.blank)
 
     def show(self, state: State) -> None:
         """Print the current state and every tape with its head marked."""
