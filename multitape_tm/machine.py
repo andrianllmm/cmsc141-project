@@ -102,11 +102,10 @@ class MultiTapeTM:
         print(f"State: {self.tapes}")
 
         for i, tape in enumerate(self.tapes):
-            cells = tape.copy() # preserve the old tape
+            cells = tape.copy()  # preserve the old tape
             head = self.tapeHead[i]
             cells[head] = f"[{cells[head]}]"
-            print(f"Tape {i+1}: {''.join(cells)}")
-
+            print(f"Tape {i + 1}: {''.join(cells)}")
 
     def deltaHat(self, w: str, show: bool = False, maxSteps: int = 1000) -> bool:
         """Run the machine on `w`. Return True if accepted, False otherwise."""
