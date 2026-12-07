@@ -58,7 +58,25 @@ class MultiTapeTM:
 
     def load(self, w: str) -> None:
         """Put `w` on tape 1, blank the other tapes, and reset all heads."""
-        raise NotImplementedError
+        input_tape = (
+            [self.blank, self.blank] + list(w) + [self.blank, self.blank]
+        )  # [B, B, w, B, B]
+
+        blank_tapes: list[list[str]] = []
+
+        """ Visualization:
+        Tape 1:
+            ["B", "B", "?", "?", "B", "B"]
+
+        Tape 2:
+            ["B", "B", "B", "B", "B", "B"]
+        """
+        for _i in range(self.k - 1):
+            blank_tapes.append([self.blank] * len(input_tape))
+
+        self.tapes = [input_tape] + blank_tapes
+        # Read the first 2 elements instead of the first two B's
+        self.tapeHead = [2] * self.k
 
     def move(self, i: int, direction: Move) -> None:
         """Move head `i`, growing tape `i` with a blank if it walks off an end."""
