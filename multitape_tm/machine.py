@@ -108,5 +108,38 @@ class MultiTapeTM:
             print(f"Tape {i + 1}: {''.join(cells)}")
 
     def deltaHat(self, w: str, show: bool = False, maxSteps: int = 1000) -> bool:
-        """Run the machine on `w`. Return True if accepted, False otherwise."""
-        raise NotImplementedError
+        """Run the machine on `w`. Return True if accepted, False otherwise.
+
+        Args:
+            w: Input string, placed on tape 1.
+            show: Print the state and tapes at every step.
+            maxSteps: Reject after this many steps, in case the machine loops.
+        """
+        self.load(w)
+        self.state = self.q[0]
+        steps = 0
+
+        if show:
+            self.show(self.state)
+
+        while self.state.name not in self.f:
+            if steps == maxSteps:
+                return False  # ran past maxSteps
+
+            # Read the symbol under every head
+            reads = [self.tapes[i][self.tapeHead[i]] for i in range(self.k)]
+            transitions = self.state.delta(reads)
+            if not transitions:
+                return False  # stuck: no rule for these symbols
+
+            nextState, actions = transitions[0]  # deterministic: one rule
+            for i, (write, direction) in enumerate(actions):
+                self.tapes[i][self.tapeHead[i]] = write
+                self.move(i, direction)
+            self.state = nextState
+            steps += 1
+
+            if show:
+                self.show(self.state)
+
+        return True
