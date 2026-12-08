@@ -46,6 +46,54 @@ def test_deltaHat_rejects_when_machine_loops_past_max_steps():
     assert tm.deltaHat("", maxSteps=10) is False
 
 
+def test_deltaHat_accepts_within_exactly_max_steps(only_zeros):
+    # "000" needs 4 transitions: three 0s, then the blank
+    assert only_zeros.deltaHat("000", maxSteps=4) is True
+
+
+def test_deltaHat_rejects_one_step_short(only_zeros):
+    assert only_zeros.deltaHat("000", maxSteps=3) is False
+
+
+def test_deltaHat_stops_after_max_steps():
+    q0 = State("q0")
+    q0.setNext({("B", "B"): [(q0, [("B", "R"), ("B", "S")])]})
+    tm = MultiTapeTM([q0], ["q1"], k=2)
+    tm.load("")
+    start = tm.tapeHead[0]
+
+    tm.deltaHat("", maxSteps=10)
+
+    assert tm.tapeHead[0] - start == 10
+
+
+def test_deltaHat_accepts_when_start_state_is_final():
+    q0 = State("q0")
+    tm = MultiTapeTM([q0], ["q0"], k=2)
+
+    assert tm.deltaHat("", maxSteps=0) is True
+
+
+def test_deltaHat_resets_tapes_between_runs(copy_tm):
+    copy_tm.deltaHat("0110")
+    copy_tm.deltaHat("1")
+
+    assert "".join(copy_tm.tapes[1]).strip("B") == "1"
+
+
+def test_deltaHat_show_prints_every_configuration(only_zeros, capsys):
+    # "0" takes q0 -> q0 -> q1: three configurations
+    only_zeros.deltaHat("0", show=True)
+
+    assert capsys.readouterr().out.count("State:") == 3
+
+
+def test_deltaHat_is_silent_without_show(only_zeros, capsys):
+    only_zeros.deltaHat("0")
+
+    assert capsys.readouterr().out == ""
+
+
 def test_state_starts_at_first_state(copy_tm):
     assert copy_tm.state is copy_tm.q[0]
 
