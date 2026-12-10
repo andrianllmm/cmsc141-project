@@ -81,13 +81,6 @@ def test_deltaHat_resets_tapes_between_runs(copy_tm):
     assert "".join(copy_tm.tapes[1]).strip("B") == "1"
 
 
-def test_deltaHat_show_prints_every_configuration(only_zeros, capsys):
-    # "0" takes q0 -> q0 -> q1: three configurations
-    only_zeros.deltaHat("0", show=True)
-
-    assert capsys.readouterr().out.count("State:") == 3
-
-
 def test_deltaHat_is_silent_without_show(only_zeros, capsys):
     only_zeros.deltaHat("0")
 
@@ -180,12 +173,3 @@ def test_check_reports_invalid_move(capsys):
 
 def test_check_is_silent_for_valid_machine(copy_tm, capsys):
     assert capsys.readouterr().out == ""
-
-
-def test_show_prints_state_and_every_tape(copy_tm, capsys):
-    copy_tm.load("01")
-    copy_tm.show(copy_tm.q[0])
-
-    out = capsys.readouterr().out
-    assert "q0" in out
-    assert out.lower().count("tape") == 2

@@ -97,22 +97,34 @@ class MultiTapeTM:
         elif self.tapeHead[i] >= len(tape):
             tape.append(self.blank)
 
-    def show(self, state: State) -> None:
-        """Print the current state and every tape with its head marked."""
-        print(f"State: {state.name}")
-
+    def showTapes(self) -> None:
+        """Print every tape with its head's cell in brackets."""
         for i, tape in enumerate(self.tapes):
-            cells = tape.copy()  # preserve the old tape
+            cells = tape.copy()  # mark the head without changing the tape
             head = self.tapeHead[i]
             cells[head] = f"[{cells[head]}]"
-            print(f"Tape {i + 1}: {''.join(cells)}")
+            print(f"  Tape {i + 1}: {' '.join(cells)}")
+
+    def showTable(self) -> None:
+        """Print the transition table and the final states."""
+        print(f"{'State':<7}{'Reads':<{self.k * 3 + 2}}{'Next':<6}Writes, Moves")
+        for state in self.q:
+            for reads, transitions in state.next.items():
+                for nextState, actions in transitions:
+                    writes = fmt([write for write, _move in actions])
+                    moves = fmt([move for _write, move in actions])
+                    print(
+                        f"{state.name:<7}{fmt(reads):<{self.k * 3 + 2}}"
+                        f"{nextState.name:<6}{writes}, {moves}"
+                    )
+        print(f"Final states: {', '.join(self.f)}")
 
     def deltaHat(self, w: str, show: bool = False, maxSteps: int = 1000) -> bool:
         """Run the machine on `w`. Return True if accepted, False otherwise.
 
         Args:
             w: Input string, placed on tape 1.
-            show: Print the state and tapes at every step.
+            show: Print every step and the tapes.
             maxSteps: Reject after this many steps, in case the machine loops.
         """
         self.load(w)
@@ -120,7 +132,8 @@ class MultiTapeTM:
         steps = 0
 
         if show:
-            self.show(self.state)
+            print(f"Step 0: start in {self.state.name}")
+            self.showTapes()
 
         while self.state.name not in self.f:
             if steps == maxSteps:
@@ -136,10 +149,21 @@ class MultiTapeTM:
             for i, (write, direction) in enumerate(actions):
                 self.tapes[i][self.tapeHead[i]] = write
                 self.move(i, direction)
-            self.state = nextState
             steps += 1
 
             if show:
-                self.show(self.state)
+                writes = fmt([write for write, _move in actions])
+                moves = fmt([move for _write, move in actions])
+                print(
+                    f"Step {steps}: {self.state.name} reads {fmt(reads)} -> "
+                    f"{nextState.name}, writes {writes}, moves {moves}"
+                )
+                self.showTapes()
+            self.state = nextState
 
         return True
+
+
+def fmt(symbols: Sequence[str]) -> str:
+    """Format symbols as a tuple, e.g. ["0", "B"] -> "(0, B)"."""
+    return f"({', '.join(symbols)})"

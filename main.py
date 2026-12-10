@@ -15,8 +15,11 @@ def build() -> MultiTapeTM:
 
 def main() -> None:
     tm = build()
+    tm.showTable()
     for w in [""]:  # strings for the defense problem
-        print(repr(w), tm.deltaHat(w, show=True))
+        print()
+        accepted = tm.deltaHat(w, show=True)
+        print(f'"{w}":', "ACCEPTED" if accepted else "REJECTED")
 
 
 if __name__ == "__main__":
