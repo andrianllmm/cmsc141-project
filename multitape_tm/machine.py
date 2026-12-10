@@ -86,7 +86,7 @@ class MultiTapeTM:
         """ Left movement at head index 0
         Before:
             Tape: ["B", "B", "0", "B"]
-        After: 
+        After:
             Tape: ["B", "B", "B", "0", "B"]
         """
         # Left movement
@@ -96,28 +96,6 @@ class MultiTapeTM:
         # Right movement
         elif self.tapeHead[i] >= len(tape):
             tape.append(self.blank)
-
-    def showTapes(self) -> None:
-        """Print every tape with its head's cell in brackets."""
-        for i, tape in enumerate(self.tapes):
-            cells = tape.copy()  # mark the head without changing the tape
-            head = self.tapeHead[i]
-            cells[head] = f"[{cells[head]}]"
-            print(f"  Tape {i + 1}: {' '.join(cells)}")
-
-    def showTable(self) -> None:
-        """Print the transition table and the final states."""
-        print(f"{'State':<7}{'Reads':<{self.k * 3 + 2}}{'Next':<6}Writes, Moves")
-        for state in self.q:
-            for reads, transitions in state.next.items():
-                for nextState, actions in transitions:
-                    writes = fmt([write for write, _move in actions])
-                    moves = fmt([move for _write, move in actions])
-                    print(
-                        f"{state.name:<7}{fmt(reads):<{self.k * 3 + 2}}"
-                        f"{nextState.name:<6}{writes}, {moves}"
-                    )
-        print(f"Final states: {', '.join(self.f)}")
 
     def deltaHat(self, w: str, show: bool = False, maxSteps: int = 1000) -> bool:
         """Run the machine on `w`. Return True if accepted, False otherwise.
@@ -162,6 +140,28 @@ class MultiTapeTM:
             self.state = nextState
 
         return True
+
+    def showTapes(self) -> None:
+        """Print every tape with its head's cell in brackets."""
+        for i, tape in enumerate(self.tapes):
+            cells = tape.copy()  # mark the head without changing the tape
+            head = self.tapeHead[i]
+            cells[head] = f"[{cells[head]}]"
+            print(f"  Tape {i + 1}: {' '.join(cells)}")
+
+    def showTable(self) -> None:
+        """Print the transition table and the final states."""
+        print(f"{'State':<7}{'Reads':<{self.k * 3 + 2}}{'Next':<6}Writes, Moves")
+        for state in self.q:
+            for reads, transitions in state.next.items():
+                for nextState, actions in transitions:
+                    writes = fmt([write for write, _move in actions])
+                    moves = fmt([move for _write, move in actions])
+                    print(
+                        f"{state.name:<7}{fmt(reads):<{self.k * 3 + 2}}"
+                        f"{nextState.name:<6}{writes}, {moves}"
+                    )
+        print(f"Final states: {', '.join(self.f)}")
 
 
 def fmt(symbols: Sequence[str]) -> str:
