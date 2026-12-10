@@ -130,10 +130,10 @@ class MultiTapeTM:
             steps += 1
 
             if show:
-                writes = fmt([write for write, _move in actions])
-                moves = fmt([move for _write, move in actions])
+                writes = formatSymbols([write for write, _move in actions])
+                moves = formatSymbols([move for _write, move in actions])
                 print(
-                    f"Step {steps}: {self.state.name} reads {fmt(reads)} -> "
+                    f"Step {steps}: {self.state.name} reads {formatSymbols(reads)} -> "
                     f"{nextState.name}, writes {writes}, moves {moves}"
                 )
                 self.showTapes()
@@ -155,15 +155,15 @@ class MultiTapeTM:
         for state in self.q:
             for reads, transitions in state.next.items():
                 for nextState, actions in transitions:
-                    writes = fmt([write for write, _move in actions])
-                    moves = fmt([move for _write, move in actions])
+                    writes = formatSymbols([write for write, _move in actions])
+                    moves = formatSymbols([move for _write, move in actions])
                     print(
-                        f"{state.name:<7}{fmt(reads):<{self.k * 3 + 2}}"
+                        f"{state.name:<7}{formatSymbols(reads):<{self.k * 3 + 2}}"
                         f"{nextState.name:<6}{writes}, {moves}"
                     )
         print(f"Final states: {', '.join(self.f)}")
 
 
-def fmt(symbols: Sequence[str]) -> str:
+def formatSymbols(symbols: Sequence[str]) -> str:
     """Format symbols as a tuple, e.g. ["0", "B"] -> "(0, B)"."""
     return f"({', '.join(symbols)})"
