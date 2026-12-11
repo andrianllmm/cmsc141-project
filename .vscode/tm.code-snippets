@@ -1,0 +1,80 @@
+{
+  // Snippets for building multitape TMs. Tab through fields; moves are a dropdown.
+  "TM: build function": {
+    "scope": "python",
+    "prefix": "tmbuild",
+    "body": [
+      "def build() -> MultiTapeTM:",
+      "    \"\"\"${1:Return the machine.}\"\"\"",
+      "    ${2:q0, q1, qf} = ${2/(\\w+)/State(\"$1\")/g}",
+      "",
+      "    $0",
+      "",
+      "    return MultiTapeTM([$2], [\"${3:qf}\"], [${4:\"0\", \"1\"}], k=${5:2})"
+    ],
+    "description": "build() skeleton returning a MultiTapeTM"
+  },
+  "TM: state": {
+    "scope": "python",
+    "prefix": "tmstate",
+    "body": ["${1:q0, q1, qf} = ${1/(\\w+)/State(\"$1\")/g}"],
+    "description": "States from a comma-separated list of names"
+  },
+  "TM: setNext (2 tapes)": {
+    "scope": "python",
+    "prefix": "tmnext2",
+    "body": [
+      "${1:q0}.setNext(",
+      "    {",
+      "        (\"${2:0}\", \"${3:B}\"): [(${4:q0}, [(\"${5:$2}\", \"${6|R,L,S|}\"), (\"${7:$3}\", \"${8|R,L,S|}\")])],$0",
+      "    }",
+      ")"
+    ],
+    "description": "setNext block with one 2-tape rule"
+  },
+  "TM: setNext (3 tapes)": {
+    "scope": "python",
+    "prefix": "tmnext3",
+    "body": [
+      "${1:q0}.setNext(",
+      "    {",
+      "        (\"${2:0}\", \"${3:B}\", \"${4:B}\"): [(${5:q0}, [(\"${6:$2}\", \"${7|R,L,S|}\"), (\"${8:$3}\", \"${9|R,L,S|}\"), (\"${10:$4}\", \"${11|R,L,S|}\")])],$0",
+      "    }",
+      ")"
+    ],
+    "description": "setNext block with one 3-tape rule"
+  },
+  "TM: rule (2 tapes)": {
+    "scope": "python",
+    "prefix": "tmrule2",
+    "body": [
+      "(\"${1:0}\", \"${2:B}\"): [(${3:q0}, [(\"${4:$1}\", \"${5|R,L,S|}\"), (\"${6:$2}\", \"${7|R,L,S|}\")])],$0"
+    ],
+    "description": "One 2-tape rule: reads -> next state, (write, move) per tape"
+  },
+  "TM: rule (3 tapes)": {
+    "scope": "python",
+    "prefix": "tmrule3",
+    "body": [
+      "(\"${1:0}\", \"${2:B}\", \"${3:B}\"): [(${4:q0}, [(\"${5:$1}\", \"${6|R,L,S|}\"), (\"${7:$2}\", \"${8|R,L,S|}\"), (\"${9:$3}\", \"${10|R,L,S|}\")])],$0"
+    ],
+    "description": "One 3-tape rule: reads -> next state, (write, move) per tape"
+  },
+  "TM: action": {
+    "scope": "python",
+    "prefix": "tmact",
+    "body": ["(\"${1:B}\", \"${2|R,L,S|}\")$0"],
+    "description": "One (write, move) pair for a tape"
+  },
+  "TM: test strings": {
+    "scope": "python",
+    "prefix": "tmtest",
+    "body": [
+      "for w in [${1:\"\"}]:",
+      "    print()",
+      "    accepted = tm.deltaHat(w, show=${2|True,False|})",
+      "    print(f'\"{w}\":', \"ACCEPTED\" if accepted else \"REJECTED\")"
+    ],
+    "description": "Run deltaHat on a list of strings"
+  }
+}
